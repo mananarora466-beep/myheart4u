@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romantic Heart</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif; /* More elegant font */
+            background: linear-gradient(135deg, #ffe6f2 0%, #ffb3d9 50%, #ff69b4 100%);
+            color: #4a4a4a;
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        /* Floating background hearts for ambiance */
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 105, 180, 0.3);
+            animation: float 6s infinite ease-in-out;
+            pointer-events: none;
+        }
+        .floating-heart:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .floating-heart:nth-child(2) { top: 20%; right: 15%; animation-delay: 2s; }
+        .floating-heart:nth-child(3) { bottom: 30%; left: 20%; animation-delay: 4s; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        .heart {
+            width: 120px;
+            height: 108px;
+            position: relative;
+            cursor: pointer;
+            margin: 0 auto;
+            animation: beat 2s infinite ease-in-out;
+            filter: drop-shadow(0 0 15px rgba(255, 20, 147, 0.5));
+            transition: all 0.3s ease;
+        }
+        .heart::before,
+        .heart::after {
+            content: '';
+            width: 60px;
+            height: 96px;
+            position: absolute;
+            left: 60px;
+            top: 0;
+            background: radial-gradient(circle at 30% 30%, #ff1493, #ff69b4); /* Gradient for depth */
+            border-radius: 60px 60px 0 0;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.3); /* Inner glow */
+        }
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+        .heart:hover {
+            filter: drop-shadow(0 0 25px rgba(255, 20, 147, 0.8));
+            animation-duration: 1s; /* Faster beat on hover */
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            25%, 75% { transform: scale(1.05); }
+            50% { transform: scale(1.1); }
+        }
+        .message {
+            display: none;
+            font-size: 18px; /* Slightly smaller for better fit */
+            line-height: 1.8;
+            margin-top: 30px;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            max-width: 90%; /* Responsive width */
+            margin-left: auto;
+            margin-right: auto;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 105, 180, 0.2); /* Soft border */
+        }
+        .message.show {
+            display: block;
+            opacity: 1;
+        }
+        .line {
+            opacity: 0;
+            animation: fadeIn 1s forwards ease-in-out;
+            margin-bottom: 10px; /* Space between lines */
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts for background -->
+    <div class="floating-heart">💖</div>
+    <div class="floating-heart">💕</div>
+    <div class="floating-heart">💗</div>
+
+    <div class="heart" id="heart"></div>
+    <div class="message" id="message">
+        <p class="line">Hey… 🌸</p>
+        <p class="line">I don’t know if you realize this,</p>
+        <p class="line">but every time you smile,</p>
+        <p class="line">the world feels a little lighter.</p>
+        <p class="line">I made this small magic just for you,</p>
+        <p class="line">not because I had to,</p>
+        <p class="line">but because you matter.</p>
+        <p class="line">If this heart is glowing right now,</p>
+        <p class="line">it’s because someone special touched it…</p>
+        <p class="line">and that someone is you 💗✨</p>
+        <p class="line">No pressure. No expectations.</p>
+        <p class="line">Just a smile I hope I could give you today 😊</p>
+    </div>
+
+    <!-- Soft background music (free piano loop from Freesound.org - replace with your own if needed) -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://www.freesound.org/data/previews/316/316847_5123451-lq.mp3" type="audio/mpeg">
+        <!-- Fallback: If the link doesn't work, use a local file like 'romantic-piano.mp3' -->
+    </audio>
+
+    <script>
+        const heart = document.getElementById('heart');
+        const message = document.getElementById('message');
+        const lines = document.querySelectorAll('.line');
+        const bgMusic = document.getElementById('bgMusic');
+
+        heart.addEventListener('click', () => {
+            message.classList.add('show');
+            lines.forEach((line, index) => {
+                setTimeout(() => {
+                    line.style.animationDelay = `${index * 0.6}s`; // Slightly longer delay for drama
+                }, 100);
+            });
+            // Start soft music on click
+            bgMusic.play().catch(e => console.log('Audio play failed:', e)); // Handles autoplay restrictions
+        });
+    </script>
+</body>
+</html>
